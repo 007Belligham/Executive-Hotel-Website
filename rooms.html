@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rooms | The Executive</title>
+    <!-- <link rel="icon" type="image/png" href="hotel_favicon.png"> -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            400: '#D4AF37',
+                            500: '#C5A028',
+                            600: '#B49020',
+                        },
+                        dark: {
+                            900: '#1a1a1a',
+                            800: '#2d2d2d',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Lato', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-dark-900 text-white font-sans antialiased">
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-dark-900/90 backdrop-blur-sm border-b border-gold-500/30 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-24">
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="index.html" class="font-serif text-3xl font-bold text-gold-400 tracking-wider">THE EXECUTIVE</a>
+                </div>
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="rooms.html" class="text-gold-400 font-bold uppercase tracking-widest text-sm border-b-2 border-gold-400">Rooms</a>
+                    <a href="dining.html" class="text-gray-300 hover:text-gold-400 transition-colors uppercase tracking-widest text-sm">Dining</a>
+                    <a href="contact.html" class="text-gray-300 hover:text-gold-400 transition-colors uppercase tracking-widest text-sm">Contact</a>
+                    <button onclick="document.getElementById('rooms').scrollIntoView({behavior: 'smooth'})" class="bg-gold-500 hover:bg-gold-600 text-dark-900 font-bold py-2 px-6 rounded-none transition-colors duration-300 font-serif">
+                        Book to Stay
+                    </button>
+                </div>
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gold-400 hover:text-white focus:outline-none">
+                        <svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-dark-900 border-t border-gold-500/30">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 text-center">
+                <a href="rooms.html" class="block px-3 py-2 text-base font-medium text-white bg-dark-800">Rooms</a>
+                <a href="dining.html" class="block px-3 py-2 text-base font-medium text-gray-300 hover:text-white hover:bg-dark-800">Dining</a>
+                <a href="contact.html" class="block px-3 py-2 text-base font-medium text-gray-300 hover:text-white hover:bg-dark-800">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Rooms Section (Top Padding for Fixed Nav) -->
+    <section id="rooms" class="pt-32 pb-20 bg-dark-800 min-h-screen">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-gold-400 font-bold tracking-widest uppercase mb-2">Accommodations</h2>
+                <h3 class="text-4xl md:text-5xl font-serif text-white">Exquisite Rooms & Suites</h3>
+                <div class="w-24 h-1 bg-gold-500 mx-auto mt-6"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Room 1 -->
+                <div class="group relative overflow-hidden bg-dark-900 border border-gray-800 hover:border-gold-500/50 transition-all duration-500">
+                    <div class="h-64 overflow-hidden">
+                        <div class="w-full h-full bg-gray-700 group-hover:scale-110 transition-transform duration-700 bg-[url('https://images.unsplash.com/photo-1611892440504-42a792e24d32?q=80&w=800&auto=format&fit=crop')] bg-cover bg-center"></div>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex justify-between items-baseline mb-4">
+                            <h4 class="text-2xl font-serif text-white group-hover:text-gold-400 transition-colors">Deluxe King</h4>
+                            <span class="text-gold-400 font-bold">$350<span class="text-sm text-gray-500 font-normal">/night</span></span>
+                        </div>
+                        <p class="text-gray-400 mb-6 text-sm leading-relaxed">Elegant design with a king-sized bed, city views, and a dedicated workspace. Perfect for the modern executive.</p>
+                        <ul class="text-sm text-gray-500 mb-8 space-y-2">
+                             <li class="flex items-center"><span class="text-gold-500 mr-2">✓</span> 45m² / 484ft²</li>
+                            <li class="flex items-center"><span class="text-gold-500 mr-2">✓</span> City View</li>
+                            <li class="flex items-center"><span class="text-gold-500 mr-2">✓</span> Free High-speed Wi-Fi</li>
+                        </ul>
+                        <button onclick="openBooking('Deluxe King', 350)" class="w-full block text-center bg-transparent border border-gold-500 text-gold-400 py-3 hover:bg-gold-500 hover:text-dark-900 transition-colors uppercase tracking-wider text-sm font-bold">
+                            Book to Stay
+                        </button>
+                    </div>
+                </div>
+
+                 <!-- Room 2 -->
+                <div class="group relative overflow-hidden bg-dark-900 border border-gray-800 hover:border-gold-500/50 transition-all duration-500">
+                    <div class="h-64 overflow-hidden">
+                        <div class="w-full h-full bg-gray-700 group-hover:scale-110 transition-transform duration-700 bg-[url('https://images.unsplash.com/photo-1590490360182-c33d57733427?q=80&w=800&auto=format&fit=crop')] bg-cover bg-center"></div>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex justify-between items-baseline mb-4">
+                            <h4 class="text-2xl font-serif text-white group-hover:text-gold-400 transition-colors">Executive Suite</h4>
+                            <span class="text-gold-400 font-bold">$550<span class="text-sm text-gray-500 font-normal">/night</span></span>
+                        </div>
+                        <p class="text-gray-400 mb-6 text-sm leading-relaxed">Spacious suite with a separate living area, premium amenities, and access to the Executive Lounge.</p>
+                        <ul class="text-sm text-gray-500 mb-8 space-y-2">
+                            <li class="flex items-center"><span class="text-gold-500 mr-2">✓</span> 75m² / 807ft²</li>
+                            <li class="flex items-center"><span class="text-gold-500 mr-2">✓</span> Panoramic View</li>
+                            <li class="flex items-center"><span class="text-gold-500 mr-2">✓</span> Executive Lounge Access</li>
+                        </ul>
+                        <button onclick="openBooking('Executive Suite', 550)" class="w-full block text-center bg-transparent border border-gold-500 text-gold-400 py-3 hover:bg-gold-500 hover:text-dark-900 transition-colors uppercase tracking-wider text-sm font-bold">
+                            Book to Stay
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Room 3 -->
+                <div class="group relative overflow-hidden bg-dark-900 border border-gray-800 hover:border-gold-500/50 transition-all duration-500">
+                    <div class="h-64 overflow-hidden">
+                         <div class="w-full h-full bg-gray-700 group-hover:scale-110 transition-transform duration-700 bg-[url('https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=800&auto=format&fit=crop')] bg-cover bg-center"></div>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex justify-between items-baseline mb-4">
+                            <h4 class="text-2xl font-serif text-white group-hover:text-gold-400 transition-colors">Presidential Suite</h4>
+                            <span class="text-gold-400 font-bold">$1200<span class="text-sm text-gray-500 font-normal">/night</span></span>
+                        </div>
+                        <p class="text-gray-400 mb-6 text-sm leading-relaxed">The pinnacle of luxury. Private terrace, butler service, and unmatched opulence for the distinguished guest.</p>
+                        <ul class="text-sm text-gray-500 mb-8 space-y-2">
+                            <li class="flex items-center"><span class="text-gold-500 mr-2">✓</span> 150m² / 1614ft²</li>
+                            <li class="flex items-center"><span class="text-gold-500 mr-2">✓</span> Private Terrace</li>
+                            <li class="flex items-center"><span class="text-gold-500 mr-2">✓</span> 24/7 Butler Service</li>
+                        </ul>
+                        <button onclick="openBooking('Presidential Suite', 1200)" class="w-full block text-center bg-transparent border border-gold-500 text-gold-400 py-3 hover:bg-gold-500 hover:text-dark-900 transition-colors uppercase tracking-wider text-sm font-bold">
+                            Book to Stay
+                        </button>
+                    </div>
+                </div>
+
+                 <!-- Room 4: Standard Single -->
+                 <div class="group relative overflow-hidden bg-dark-900 border border-gray-800 hover:border-gold-500/50 transition-all duration-500">
+                    <div class="h-64 overflow-hidden">
+                         <div class="w-full h-full bg-gray-700 group-hover:scale-110 transition-transform duration-700 bg-[url('https://images.unsplash.com/photo-1631049307264-da0ec9d70304?q=80&w=800&auto=format&fit=crop')] bg-cover bg-center"></div>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex justify-between items-baseline mb-4">
+                            <h4 class="text-2xl font-serif text-white group-hover:text-gold-400 transition-colors">Standard Single</h4>
+                            <span class="text-gold-400 font-bold">$200<span class="text-sm text-gray-500 font-normal">/night</span></span>
+                        </div>
+                        <p class="text-gray-400 mb-6 text-sm leading-relaxed">Compact luxury for the solo traveler. Efficient, comfortable, and stylish.</p>
+                        <ul class="text-sm text-gray-500 mb-8 space-y-2">
+                             <li class="flex items-center"><span class="text-gold-500 mr-2">✓</span> 30m² / 322ft²</li>
+                            <li class="flex items-center"><span class="text-gold-500 mr-2">✓</span> Queen Bed</li>
+                            <li class="flex items-center"><span class="text-gold-500 mr-2">✓</span> Rainfall Shower</li>
+                        </ul>
+                        <button onclick="openBooking('Standard Single', 200)" class="w-full block text-center bg-transparent border border-gold-500 text-gold-400 py-3 hover:bg-gold-500 hover:text-dark-900 transition-colors uppercase tracking-wider text-sm font-bold">
+                            Book to Stay
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Room 5: Family Suite -->
+                <div class="group relative overflow-hidden bg-dark-900 border border-gray-800 hover:border-gold-500/50 transition-all duration-500">
+                    <div class="h-64 overflow-hidden">
+                         <div class="w-full h-full bg-gray-700 group-hover:scale-110 transition-transform duration-700 bg-[url('https://images.unsplash.com/photo-1578683010236-d716f9a3f461?q=80&w=800&auto=format&fit=crop')] bg-cover bg-center"></div>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex justify-between items-baseline mb-4">
+                            <h4 class="text-2xl font-serif text-white group-hover:text-gold-400 transition-colors">Family Suite</h4>
+                            <span class="text-gold-400 font-bold">$650<span class="text-sm text-gray-500 font-normal">/night</span></span>
+                        </div>
+                        <p class="text-gray-400 mb-6 text-sm leading-relaxed">Ideal for families. Two connecting bedrooms, spacious living area, and kid-friendly amenities.</p>
+                        <ul class="text-sm text-gray-500 mb-8 space-y-2">
+                           <li class="flex items-center"><span class="text-gold-500 mr-2">✓</span> 90m² / 968ft²</li>
+                            <li class="flex items-center"><span class="text-gold-500 mr-2">✓</span> 2 Bedrooms</li>
+                            <li class="flex items-center"><span class="text-gold-500 mr-2">✓</span> Gaming Console</li>
+                        </ul>
+                        <button onclick="openBooking('Family Suite', 650)" class="w-full block text-center bg-transparent border border-gold-500 text-gold-400 py-3 hover:bg-gold-500 hover:text-dark-900 transition-colors uppercase tracking-wider text-sm font-bold">
+                            Book to Stay
+                        </button>
+                    </div>
+                </div>
+
+                 <!-- Room 6: Royal Penthouse -->
+                <div class="group relative overflow-hidden bg-dark-900 border border-gray-800 hover:border-gold-500/50 transition-all duration-500">
+                    <div class="h-64 overflow-hidden">
+                         <div class="w-full h-full bg-gray-700 group-hover:scale-110 transition-transform duration-700 bg-[url('https://images.unsplash.com/photo-1631049552057-403cdb8f0658?q=80&w=800&auto=format&fit=crop')] bg-cover bg-center"></div>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex justify-between items-baseline mb-4">
+                            <h4 class="text-2xl font-serif text-white group-hover:text-gold-400 transition-colors">Royal Penthouse</h4>
+                            <span class="text-gold-400 font-bold">$2500<span class="text-sm text-gray-500 font-normal">/night</span></span>
+                        </div>
+                        <p class="text-gray-400 mb-6 text-sm leading-relaxed">The ultimate status symbol. Top floor exclusivity, private pool, and personal chef.</p>
+                        <ul class="text-sm text-gray-500 mb-8 space-y-2">
+                             <li class="flex items-center"><span class="text-gold-500 mr-2">✓</span> 300m² / 3229ft²</li>
+                            <li class="flex items-center"><span class="text-gold-500 mr-2">✓</span> Private Pool</li>
+                            <li class="flex items-center"><span class="text-gold-500 mr-2">✓</span> Personal Chef</li>
+                        </ul>
+                        <button onclick="openBooking('Royal Penthouse', 2500)" class="w-full block text-center bg-transparent border border-gold-500 text-gold-400 py-3 hover:bg-gold-500 hover:text-dark-900 transition-colors uppercase tracking-wider text-sm font-bold">
+                            Book to Stay
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark-900 border-t border-gray-800 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-8">
+                <div class="mb-4 md:mb-0">
+                    <span class="font-serif text-2xl font-bold text-gold-400 tracking-wider">THE EXECUTIVE</span>
+                    <p class="text-gray-500 text-sm mt-2">Where Luxury Resides.</p>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-gold-400 transition-colors"><span class="sr-only">Facebook</span>FB</a>
+                    <a href="#" class="text-gray-400 hover:text-gold-400 transition-colors"><span class="sr-only">Instagram</span>IG</a>
+                    <a href="#" class="text-gray-400 hover:text-gold-400 transition-colors"><span class="sr-only">Twitter</span>TW</a>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 text-center md:text-left">
+                <p class="text-gray-600 text-sm">&copy; 2024 The Executive Hotel. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Booking Modal -->
+    <div id="booking-modal" class="fixed inset-0 z-50 hidden overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <div class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+            <div class="fixed inset-0 bg-dark-900 bg-opacity-75 transition-opacity" aria-hidden="true" onclick="closeBooking()"></div>
+            <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+            <div class="inline-block align-bottom bg-dark-800 rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg w-full border border-gold-500">
+                <div class="bg-dark-800 px-4 pt-5 pb-4 sm:p-6 sm:pb-4">
+                    <div class="sm:flex sm:items-start">
+                        <div class="mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left w-full">
+                            <h3 class="text-2xl leading-6 font-serif font-medium text-gold-400" id="modal-title">
+                                Book to Stay
+                            </h3>
+                            <div class="mt-2">
+                                <p class="text-sm text-gray-400 mb-4">You are booking: <span id="modal-room-name" class="font-bold text-white">Room Name</span></p>
+                                <form id="booking-form" class="space-y-4">
+                                    <div>
+                                        <label for="name" class="block text-sm font-medium text-gray-400">Full Name</label>
+                                        <input type="text" name="name" id="name" required class="mt-1 block w-full bg-dark-900 border border-gray-700 rounded-md shadow-sm py-2 px-3 text-white focus:outline-none focus:ring-gold-500 focus:border-gold-500 sm:text-sm">
+                                    </div>
+                                    <div class="grid grid-cols-2 gap-4">
+                                        <div>
+                                            <label for="checkin" class="block text-sm font-medium text-gray-400">Check-in</label>
+                                            <input type="date" name="checkin" id="checkin" required class="mt-1 block w-full bg-dark-900 border border-gray-700 rounded-md shadow-sm py-2 px-3 text-white focus:outline-none focus:ring-gold-500 focus:border-gold-500 sm:text-sm">
+                                        </div>
+                                        <div>
+                                            <label for="checkout" class="block text-sm font-medium text-gray-400">Check-out</label>
+                                            <input type="date" name="checkout" id="checkout" required class="mt-1 block w-full bg-dark-900 border border-gray-700 rounded-md shadow-sm py-2 px-3 text-white focus:outline-none focus:ring-gold-500 focus:border-gold-500 sm:text-sm">
+                                        </div>
+                                    </div>
+                                    <div>
+                                         <label for="guests" class="block text-sm font-medium text-gray-400">Guests</label>
+                                        <select id="guests" name="guests" class="mt-1 block w-full bg-dark-900 border border-gray-700 rounded-md shadow-sm py-2 px-3 text-white focus:outline-none focus:ring-gold-500 focus:border-gold-500 sm:text-sm">
+                                            <option>1 Guest</option>
+                                            <option>2 Guests</option>
+                                            <option>3 Guests</option>
+                                            <option>4+ Guests</option>
+                                        </select>
+                                    </div>
+                                    <div class="pt-4">
+                                       <p class="text-right text-gray-300">Total Price: <span id="modal-price" class="text-xl font-serif text-gold-400 font-bold">$0</span></p>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-dark-900 px-4 py-3 sm:px-6 sm:flex sm:flex-row-reverse border-t border-gray-800">
+                    <button type="button" onclick="confirmBooking()" class="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-gold-500 text-base font-medium text-dark-900 hover:bg-gold-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gold-500 sm:ml-3 sm:w-auto sm:text-sm font-bold">
+                        Confirm Booking
+                    </button>
+                    <button type="button" onclick="closeBooking()" class="mt-3 w-full inline-flex justify-center rounded-md border border-gray-700 shadow-sm px-4 py-2 bg-dark-800 text-base font-medium text-gray-300 hover:text-white hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm">
+                        Cancel
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

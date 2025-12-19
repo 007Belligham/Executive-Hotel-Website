@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Executive | Exclusive Hotel Experience</title>
+    <link rel="icon" type="image/png" href="hotel_favicon.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            400: '#D4AF37',
+                            500: '#C5A028',
+                            600: '#B49020',
+                        },
+                        dark: {
+                            900: '#1a1a1a',
+                            800: '#2d2d2d',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Lato', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .hero-bg {
+             /* Will be replaced with generated image path */
+            background-image: url('luxury_hotel_hero.png'); 
+            background-size: cover;
+            background-position: center;
+        }
+        .scroll-hidden {
+            overflow-y: hidden;
+        }
+    </style>
+</head>
+<body class="bg-dark-900 text-white font-sans antialiased">
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-dark-900/90 backdrop-blur-sm border-b border-gold-500/30 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-24">
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="index.html" class="font-serif text-3xl font-bold text-gold-400 tracking-wider">THE EXECUTIVE</a>
+                </div>
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="rooms.html" class="text-gray-300 hover:text-gold-400 transition-colors uppercase tracking-widest text-sm">Rooms</a>
+                    <a href="dining.html" class="text-gray-300 hover:text-gold-400 transition-colors uppercase tracking-widest text-sm">Dining</a>
+                    <a href="contact.html" class="text-gray-300 hover:text-gold-400 transition-colors uppercase tracking-widest text-sm">Contact</a>
+                    <button onclick="window.location.href='rooms.html'" class="bg-gold-500 hover:bg-gold-600 text-dark-900 font-bold py-2 px-6 rounded-none transition-colors duration-300 font-serif">
+                        Book to Stay
+                    </button>
+                </div>
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gold-400 hover:text-white focus:outline-none">
+                        <svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-dark-900 border-t border-gold-500/30">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 text-center">
+                <a href="rooms.html" class="block px-3 py-2 text-base font-medium text-gray-300 hover:text-white hover:bg-dark-800">Rooms</a>
+                <a href="dining.html" class="block px-3 py-2 text-base font-medium text-gray-300 hover:text-white hover:bg-dark-800">Dining</a>
+                <a href="contact.html" class="block px-3 py-2 text-base font-medium text-gray-300 hover:text-white hover:bg-dark-800">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen flex items-center justify-center hero-bg">
+        <div class="absolute inset-0 bg-black/60"></div> <!-- Overlay -->
+        <div class="relative z-10 text-center px-4">
+            <h2 class="text-gold-400 uppercase tracking-[0.2em] mb-4 text-sm md:text-base animate-fade-in-up">Welcome to Exclusivity</h2>
+            <h1 class="font-serif text-5xl md:text-7xl lg:text-8xl text-white mb-8 leading-tight">
+                Experience <br/> <span class="italic text-gold-400">Luxury</span>
+            </h1>
+            <p class="text-gray-300 max-w-2xl mx-auto mb-10 text-lg md:text-xl font-light">
+                Where executive comfort meets timeless elegance. Your sanctuary in the city waiting to be discovered.
+            </p>
+            <div class="flex flex-col md:flex-row gap-4 justify-center">
+                <button onclick="window.location.href='rooms.html'" class="bg-gold-500 hover:bg-gold-600 text-dark-900 font-bold py-4 px-10 text-lg transition-all duration-300 transform hover:scale-105 font-serif border border-gold-500">
+                    Explore Rooms
+                </button>
+                <button onclick="window.location.href='dining.html'" class="bg-transparent hover:bg-white/10 text-white font-bold py-4 px-10 text-lg transition-all duration-300 border border-white font-serif">
+                    Fine Dining
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark-900 border-t border-gray-800 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-8">
+                <div class="mb-4 md:mb-0">
+                    <span class="font-serif text-2xl font-bold text-gold-400 tracking-wider">THE EXECUTIVE</span>
+                    <p class="text-gray-500 text-sm mt-2">Where Luxury Resides.</p>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-gold-400 transition-colors"><span class="sr-only">Facebook</span>FB</a>
+                    <a href="#" class="text-gray-400 hover:text-gold-400 transition-colors"><span class="sr-only">Instagram</span>IG</a>
+                    <a href="#" class="text-gray-400 hover:text-gold-400 transition-colors"><span class="sr-only">Twitter</span>TW</a>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 text-center md:text-left">
+                <p class="text-gray-600 text-sm">&copy; 2024 The Executive Hotel. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

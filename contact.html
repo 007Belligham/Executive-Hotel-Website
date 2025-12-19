@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | The Executive</title>
+    <!-- <link rel="icon" type="image/png" href="hotel_favicon.png"> -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            400: '#D4AF37',
+                            500: '#C5A028',
+                            600: '#B49020',
+                        },
+                        dark: {
+                            900: '#1a1a1a',
+                            800: '#2d2d2d',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Lato', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-dark-900 text-white font-sans antialiased">
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-dark-900/90 backdrop-blur-sm border-b border-gold-500/30 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-24">
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="index.html" class="font-serif text-3xl font-bold text-gold-400 tracking-wider">THE EXECUTIVE</a>
+                </div>
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="rooms.html" class="text-gray-300 hover:text-gold-400 transition-colors uppercase tracking-widest text-sm">Rooms</a>
+                    <a href="dining.html" class="text-gray-300 hover:text-gold-400 transition-colors uppercase tracking-widest text-sm">Dining</a>
+                    <a href="contact.html" class="text-gold-400 font-bold uppercase tracking-widest text-sm border-b-2 border-gold-400">Contact</a>
+                    <button onclick="window.location.href='rooms.html'" class="bg-gold-500 hover:bg-gold-600 text-dark-900 font-bold py-2 px-6 rounded-none transition-colors duration-300 font-serif">
+                        Book to Stay
+                    </button>
+                </div>
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gold-400 hover:text-white focus:outline-none">
+                        <svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-dark-900 border-t border-gold-500/30">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 text-center">
+                <a href="rooms.html" class="block px-3 py-2 text-base font-medium text-gray-300 hover:text-white hover:bg-dark-800">Rooms</a>
+                <a href="dining.html" class="block px-3 py-2 text-base font-medium text-gray-300 hover:text-white hover:bg-dark-800">Dining</a>
+                <a href="contact.html" class="block px-3 py-2 text-base font-medium text-white bg-dark-800">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Manager Contact Section (Top Padding for Fixed Nav) -->
+    <section id="contact" class="pt-32 pb-20 bg-dark-800 border-t-0 min-h-screen">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-gold-400 font-bold tracking-widest uppercase mb-2">At Your Service</h2>
+                <h3 class="text-4xl md:text-5xl font-serif text-white">Contact & Management</h3>
+                <div class="w-24 h-1 bg-gold-500 mx-auto mt-6"></div>
+                <p class="text-white mt-4 text-xl">Reservations: <span class="text-gold-400 font-bold">1-800-EXEC-STAY</span></p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                <!-- Manager 1 -->
+                <div class="p-6 bg-dark-900 border border-gray-800 hover:border-gold-500 transition-colors">
+                     <div class="w-32 h-32 mx-auto rounded-full bg-gray-700 mb-6 bg-[url('https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=400&auto=format&fit=crop')] bg-cover bg-center border-2 border-gold-500"></div>
+                    <h4 class="text-xl font-bold text-white">James Sterling</h4>
+                    <p class="text-gold-400 text-sm uppercase tracking-wider mb-4">General Manager</p>
+                    <p class="text-gray-400 text-sm">james.sterling@executivehotel.com</p>
+                    <p class="text-gray-400 text-sm">+1 (555) 123-4567</p>
+                </div>
+                 <!-- Manager 2 -->
+                <div class="p-6 bg-dark-900 border border-gray-800 hover:border-gold-500 transition-colors">
+                     <div class="w-32 h-32 mx-auto rounded-full bg-gray-700 mb-6 bg-[url('https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=400&auto=format&fit=crop')] bg-cover bg-center border-2 border-gold-500"></div>
+                    <h4 class="text-xl font-bold text-white">Sarah Al-Fayed</h4>
+                    <p class="text-gold-400 text-sm uppercase tracking-wider mb-4">Guest Relations</p>
+                    <p class="text-gray-400 text-sm">sarah.alfayed@executivehotel.com</p>
+                     <p class="text-gray-400 text-sm">+1 (555) 987-6543</p>
+                </div>
+                 <!-- Manager 3 -->
+                <div class="p-6 bg-dark-900 border border-gray-800 hover:border-gold-500 transition-colors">
+                     <div class="w-32 h-32 mx-auto rounded-full bg-gray-700 mb-6 bg-[url('https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=400&auto=format&fit=crop')] bg-cover bg-center border-2 border-gold-500"></div>
+                    <h4 class="text-xl font-bold text-white">Robert Chen</h4>
+                    <p class="text-gold-400 text-sm uppercase tracking-wider mb-4">Concierge</p>
+                    <p class="text-gray-400 text-sm">robert.chen@executivehotel.com</p>
+                    <p class="text-gray-400 text-sm">+1 (555) 456-7890</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark-900 border-t border-gray-800 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-8">
+                <div class="mb-4 md:mb-0">
+                    <span class="font-serif text-2xl font-bold text-gold-400 tracking-wider">THE EXECUTIVE</span>
+                    <p class="text-gray-500 text-sm mt-2">Where Luxury Resides.</p>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-gold-400 transition-colors"><span class="sr-only">Facebook</span>FB</a>
+                    <a href="#" class="text-gray-400 hover:text-gold-400 transition-colors"><span class="sr-only">Instagram</span>IG</a>
+                    <a href="#" class="text-gray-400 hover:text-gold-400 transition-colors"><span class="sr-only">Twitter</span>TW</a>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 text-center md:text-left">
+                <p class="text-gray-600 text-sm">&copy; 2024 The Executive Hotel. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
